@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="google-site-verification" content="XTLG9lxikMYpd6OU7Rgeck51SUnNTI2NEt4I1RmgEq8" />
   <title>Mit World School — Roast</title>
   <style>
     /* Reset and dark-mode base styling with zero external dependencies */
@@ -147,7 +149,7 @@
       justify-content: space-between;
       align-items: center;
       padding-bottom: 10px;
-      border-bottom: 1px solid #1b2e24;
+      border-bottom: 1px solid #16261e;
       font-size: 14px;
       gap: 12px;
     }
@@ -158,15 +160,270 @@
     }
 
     .fail {
-      color: #00ff88;
+      color: #ff4d4d;
       font-weight: 800;
       font-size: 13px;
       text-align: right;
     }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Clean Original Passcode Lock Screen Card */
+    .lock-screen {
+      width: 100%;
+      max-width: 420px;
+      margin: auto;
+      background-color: #0d1511;
+      border: 1px solid #1b2e24;
+      border-top: 4px solid #00ff88;
+      border-radius: 12px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .lock-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ecfdf5;
+    }
+
+    .lock-desc {
+      font-size: 13px;
+      color: #86efac;
+      line-height: 1.5;
+    }
+
+    .lock-input {
+      width: 100%;
+      background-color: #080d0a;
+      border: 1px solid #1b2e24;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 15px;
+      color: #ecfdf5;
+      letter-spacing: 0.08em;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .lock-input:focus {
+      border-color: #00ff88;
+      box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.15);
+    }
+
+    .lock-error {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ff4d4d;
+      min-height: 16px;
+    }
+
+    /* Full-Viewport Matrix Chaos Overlay Add-On */
+    .meltdown-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 99999;
+      background-color: rgba(4, 8, 6, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    #matrixCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.9;
+    }
+
+    @keyframes screenShake {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-6px, 4px) rotate(-0.6deg); }
+      30% { transform: translate(6px, -4px) rotate(0.6deg); }
+      45% { transform: translate(-5px, -3px) rotate(-0.4deg); }
+      60% { transform: translate(5px, 3px) rotate(0.4deg); }
+      75% { transform: translate(-3px, 2px) rotate(-0.2deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    .meltdown-console {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 560px;
+      background-color: rgba(13, 21, 17, 0.95);
+      border: 2px solid #00ff88;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 0 50px rgba(0, 255, 136, 0.4), inset 0 0 20px rgba(0, 255, 136, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-family: "Courier New", Courier, monospace;
+      animation: screenShake 0.35s infinite;
+    }
+
+    .meltdown-banner {
+      background-color: rgba(255, 77, 77, 0.16);
+      border: 1px solid #ff4d4d;
+      color: #ff4d4d;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-align: center;
+      text-transform: uppercase;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .terminal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1b2e24;
+      padding-bottom: 8px;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      color: #00ff88;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .destruct-timer {
+      color: #ff4d4d;
+      font-weight: 900;
+      background: rgba(255, 77, 77, 0.15);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .terminal-logs {
+      height: 195px;
+      overflow-y: auto;
+      background-color: #060a08;
+      border: 1px solid #1b2e24;
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #00ff88;
+    }
+
+    .terminal-line {
+      word-break: break-word;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .terminal-line.warn {
+      color: #ff4d4d;
+      font-weight: 800;
+    }
+
+    .terminal-line.dim {
+      color: #6ee7b7;
+    }
+
+    .override-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .override-input {
+      flex: 1;
+      min-width: 180px;
+      background-color: #060a08;
+      border: 1px solid #00ff88;
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: #00ff88;
+      letter-spacing: 0.08em;
+      outline: none;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .override-btn {
+      background-color: #00ff88;
+      color: #04140c;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .override-btn:hover {
+      background-color: #00e077;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
+  <!-- Full-Viewport 100vw x 100vh Matrix Chaos Overlay Add-On -->
+  <div class="meltdown-overlay hidden" id="meltdownOverlay">
+    <canvas id="matrixCanvas"></canvas>
+    <div class="meltdown-console">
+      <div class="meltdown-banner" id="meltdownBanner">
+        INTRUDER ALERT // MATRIX LOCKDOWN ENGAGED
+      </div>
+      <div class="terminal-header">
+        <span>MWS-SEC://IP_TRACE_ACTIVE</span>
+        <span class="destruct-timer" id="destructTimer">SELF-DESTRUCT: 15.0s</span>
+      </div>
+      <div class="terminal-logs" id="terminalLogs"></div>
+      <div class="override-bar">
+        <input
+          type="password"
+          id="overrideInput"
+          class="override-input"
+          placeholder="ENTER PASSCODE TO ABORT..."
+          autocomplete="off"
+        />
+        <button type="button" class="override-btn" id="overrideBtn">UNLOCK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clean Original Passcode Lock Gate -->
+  <div class="lock-screen" id="lockScreen">
+    <div>
+      <div class="tag">Restricted Access</div>
+      <h2 class="lock-title">Authorized Students Only</h2>
+    </div>
+    <p class="lock-desc">Enter the secret access code to view the Mit World School audit.</p>
+    <input
+      type="password"
+      id="passcodeInput"
+      class="lock-input"
+      placeholder="Enter secret code..."
+      autocomplete="off"
+    />
+    <button type="button" class="roast-btn" id="unlockBtn">Unlock Audit</button>
+    <div class="lock-error" id="lockError"></div>
+  </div>
+
+  <!-- Main Roast Container (Hidden until unlocked) -->
+  <div class="container hidden" id="mainContainer">
     <!-- Header Card -->
     <div class="header">
       <div class="tag">Official Audit</div>
@@ -202,7 +459,11 @@
     <div class="sheet">
       <div class="row">
         <span>Winter Hallway Chain</span>
-        <span class="fail">OPEN ACROSS HALLWAY / &ldquo;ZIP UP THE CHAIN!&rdquo;</span>
+        <span class="fail">OPEN ACROSS THE HALLWAY</span>
+      </div>
+      <div class="row">
+        <span>Winter Jacket Inspection</span>
+        <span class="fail">&ldquo;ZIP UP THE CHAIN!&rdquo; 24/7</span>
       </div>
       <div class="row">
         <span>Washrooms Open</span>
@@ -236,6 +497,298 @@
   </div>
 
   <script>
+    // Passcode Gate & Fullscreen Matrix Chaos Overlay Logic
+    const SECRET_CODE = "123456789987654321";
+    const STORAGE_KEY = "mws_roast_unlocked_v1";
+
+    const lockScreen = document.getElementById("lockScreen");
+    const mainContainer = document.getElementById("mainContainer");
+    const passcodeInput = document.getElementById("passcodeInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const lockError = document.getElementById("lockError");
+
+    const meltdownOverlay = document.getElementById("meltdownOverlay");
+    const meltdownBanner = document.getElementById("meltdownBanner");
+    const terminalLogs = document.getElementById("terminalLogs");
+    const destructTimer = document.getElementById("destructTimer");
+    const overrideInput = document.getElementById("overrideInput");
+    const overrideBtn = document.getElementById("overrideBtn");
+    const matrixCanvas = document.getElementById("matrixCanvas");
+    const ctx = matrixCanvas.getContext("2d");
+
+    let failedAttempts = 0;
+    let matrixInterval = null;
+    let logInterval = null;
+    let countdownInterval = null;
+    let glitchTextInterval = null;
+    let alarmAudioCtx = null;
+    let timeRemaining = 15.0;
+
+    const matrixChars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン#$%&*@!";
+    let columns = 0;
+    let drops = [];
+
+    function requestBrowserFullscreen() {
+      try {
+        const docEl = document.documentElement;
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+          if (docEl.requestFullscreen) {
+            docEl.requestFullscreen().catch(function () {});
+          } else if (docEl.webkitRequestFullscreen) {
+            docEl.webkitRequestFullscreen();
+          }
+        }
+      } catch (e) {
+        // Fallback smoothly if sandbox blocks browser fullscreen
+      }
+    }
+
+    function exitBrowserFullscreen() {
+      try {
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+          if (document.exitFullscreen) {
+            document.exitFullscreen().catch(function () {});
+          } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          }
+        }
+      } catch (e) {
+        // Safely ignore if exitFullscreen is unavailable
+      }
+    }
+
+    function resizeMatrixCanvas() {
+      matrixCanvas.width = window.innerWidth;
+      matrixCanvas.height = window.innerHeight;
+      const fontSize = 15;
+      columns = Math.floor(matrixCanvas.width / fontSize);
+      drops = Array(columns).fill(1);
+    }
+
+    window.addEventListener("resize", function () {
+      if (!meltdownOverlay.classList.contains("hidden")) {
+        resizeMatrixCanvas();
+      }
+    });
+
+    function startMatrixRain() {
+      resizeMatrixCanvas();
+      if (matrixInterval) clearInterval(matrixInterval);
+
+      matrixInterval = setInterval(function () {
+        ctx.fillStyle = "rgba(4, 8, 6, 0.16)";
+        ctx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+
+        ctx.fillStyle = "#00ff88";
+        ctx.font = "15px monospace";
+
+        for (let i = 0; i < drops.length; i++) {
+          const text = matrixChars.charAt(Math.floor(Math.random() * matrixChars.length));
+          ctx.fillText(text, i * 15, drops[i] * 15);
+
+          if (drops[i] * 15 > matrixCanvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+          }
+          drops[i]++;
+        }
+      }, 40);
+    }
+
+    // Synthesized Web Audio retro data-chirp & alarm tone
+    function playTerminalChirp(freq, duration) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!alarmAudioCtx) {
+          alarmAudioCtx = new AudioCtx();
+        }
+        if (alarmAudioCtx.state === "suspended") {
+          alarmAudioCtx.resume();
+        }
+        const osc = alarmAudioCtx.createOscillator();
+        const gain = alarmAudioCtx.createGain();
+
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(freq || 780, alarmAudioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime((freq || 780) * 0.58, alarmAudioCtx.currentTime + (duration || 0.08));
+
+        gain.gain.setValueAtTime(0.06, alarmAudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, alarmAudioCtx.currentTime + (duration || 0.08));
+
+        osc.connect(gain);
+        gain.connect(alarmAudioCtx.destination);
+        osc.start();
+        osc.stop(alarmAudioCtx.currentTime + (duration || 0.08));
+      } catch (e) {
+        // Safely ignore if audio is restricted
+      }
+    }
+
+    function stopAllAudio() {
+      try {
+        if (alarmAudioCtx) {
+          alarmAudioCtx.close().catch(function () {});
+          alarmAudioCtx = null;
+        }
+      } catch (e) {}
+    }
+
+    function scrambleString(original) {
+      const glitchPool = "#@!$%&*01/?<>";
+      return original
+        .split("")
+        .map(function (ch) {
+          if (ch === " ") return " ";
+          return Math.random() < 0.28
+            ? glitchPool[Math.floor(Math.random() * glitchPool.length)]
+            : ch;
+        })
+        .join("");
+    }
+
+    function stopMeltdown() {
+      meltdownOverlay.classList.add("hidden");
+      if (matrixInterval) clearInterval(matrixInterval);
+      if (logInterval) clearInterval(logInterval);
+      if (countdownInterval) clearInterval(countdownInterval);
+      if (glitchTextInterval) clearInterval(glitchTextInterval);
+      stopAllAudio();
+      ctx.clearRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+      exitBrowserFullscreen();
+    }
+
+    function appendTerminalLog(text, type) {
+      const line = document.createElement("div");
+      line.className = "terminal-line" + (type ? " " + type : "");
+      line.textContent = "> " + text;
+      terminalLogs.appendChild(line);
+      terminalLogs.scrollTop = terminalLogs.scrollHeight;
+    }
+
+    function triggerHackerMeltdown() {
+      failedAttempts += 1;
+
+      requestBrowserFullscreen();
+      meltdownOverlay.classList.remove("hidden");
+      overrideInput.value = "";
+      setTimeout(function () {
+        overrideInput.focus();
+      }, 60);
+
+      playTerminalChirp(960, 0.15);
+      startMatrixRain();
+
+      if (glitchTextInterval) clearInterval(glitchTextInterval);
+      let glitchTicks = 0;
+      const baseBanner = "INTRUDER ALERT // MATRIX LOCKDOWN ENGAGED";
+      glitchTextInterval = setInterval(function () {
+        glitchTicks++;
+        if (glitchTicks % 5 === 0) {
+          meltdownBanner.textContent = baseBanner;
+        } else {
+          meltdownBanner.textContent = scrambleString(baseBanner);
+        }
+      }, 125);
+
+      timeRemaining = Math.max(15.0 - (failedAttempts - 1) * 2, 5.0);
+      destructTimer.textContent = "SELF-DESTRUCT: " + timeRemaining.toFixed(1) + "s";
+      if (countdownInterval) clearInterval(countdownInterval);
+      countdownInterval = setInterval(function () {
+        timeRemaining -= 0.1;
+        if (timeRemaining <= 0) {
+          timeRemaining = 0;
+          destructTimer.textContent = "MELTDOWN: 0.0s";
+          appendTerminalLog("[CRITICAL] SYSTEM LOCKED BY MWS FIREWALL.", "warn");
+          playTerminalChirp(210, 0.25);
+          clearInterval(countdownInterval);
+          return;
+        }
+        destructTimer.textContent = "SELF-DESTRUCT: " + timeRemaining.toFixed(1) + "s";
+      }, 100);
+
+      const fakeIp =
+        Math.floor(Math.random() * 223 + 1) +
+        "." +
+        Math.floor(Math.random() * 255) +
+        "." +
+        Math.floor(Math.random() * 255) +
+        "." +
+        Math.floor(Math.random() * 254 + 1);
+
+      const scriptLogs = [
+        { msg: "[WARN] UNAUTHORIZED ACCESS ATTEMPT #" + failedAttempts + " DETECTED", cls: "warn" },
+        { msg: "[TRACE] LOCKING ONTO DEVICE IP (" + fakeIp + ") & BROWSER...", cls: "" },
+        { msg: "[NET] SENDING INTRUDER TELEMETRY TO PRINCIPAL OFFICE...", cls: "dim" },
+        { msg: "[RULE] PENALTY: ZIP UP THE CHAIN + WASHROOM LOCKED", cls: "warn" },
+        { msg: "[SYS] INITIATING SELF-DESTRUCT SEQUENCE...", cls: "warn" },
+        { msg: "[FINAL] ENTER MASTER PASSCODE BELOW TO ABORT.", cls: "" }
+      ];
+
+      if (logInterval) clearInterval(logInterval);
+      appendTerminalLog(scriptLogs[0].msg, scriptLogs[0].cls);
+      let logIdx = 1;
+
+      logInterval = setInterval(function () {
+        if (logIdx >= scriptLogs.length) {
+          clearInterval(logInterval);
+          return;
+        }
+        const entry = scriptLogs[logIdx];
+        appendTerminalLog(entry.msg, entry.cls);
+        playTerminalChirp(600 + logIdx * 60, 0.06);
+        logIdx++;
+      }, 380);
+    }
+
+    function revealContent() {
+      stopMeltdown();
+      lockScreen.classList.add("hidden");
+      mainContainer.classList.remove("hidden");
+    }
+
+    try {
+      if (localStorage.getItem(STORAGE_KEY) === "true") {
+        revealContent();
+      }
+    } catch (e) {}
+
+    function handleCodeSubmission(rawValue, sourceInput) {
+      const entered = rawValue.trim();
+      if (entered === SECRET_CODE) {
+        lockError.textContent = "";
+        try {
+          localStorage.setItem(STORAGE_KEY, "true");
+        } catch (e) {}
+        revealContent();
+      } else {
+        if (sourceInput) {
+          sourceInput.value = "";
+        }
+        lockError.textContent = "Wrong passcode! Fullscreen lockdown triggered.";
+        triggerHackerMeltdown();
+      }
+    }
+
+    unlockBtn.addEventListener("click", function () {
+      handleCodeSubmission(passcodeInput.value, passcodeInput);
+    });
+
+    passcodeInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        handleCodeSubmission(passcodeInput.value, passcodeInput);
+      }
+    });
+
+    overrideBtn.addEventListener("click", function () {
+      handleCodeSubmission(overrideInput.value, overrideInput);
+    });
+
+    overrideInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        handleCodeSubmission(overrideInput.value, overrideInput);
+      }
+    });
+
     // Custom roasts specifically about Mit World School
     const roasts = [
       "In winter, the chain gets open across the hallway — 'zip up the chain!'",
