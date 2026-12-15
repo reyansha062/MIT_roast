@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mit World School — Roast</title>
+  <style>
+    /* Reset and dark-mode base styling with zero external dependencies */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #060a08;
+      color: #ecfdf5;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header Card */
+    .header {
+      background-color: #0d1511;
+      border: 1px solid #1b2e24;
+      border-top: 4px solid #00ff88;
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: rgba(0, 255, 136, 0.14);
+      color: #00ff88;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 24px;
+      line-height: 1.25;
+      color: #ecfdf5;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #86efac;
+    }
+
+    /* Clean 3-Column Stats Row */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat {
+      background-color: #0d1511;
+      border: 1px solid #1b2e24;
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 19px;
+      font-weight: 800;
+      color: #00ff88;
+    }
+
+    .stat-desc {
+      font-size: 11px;
+      color: #6ee7b7;
+      margin-top: 4px;
+    }
+
+    /* Interactive Roast Card */
+    .roast-card {
+      background-color: #0d1511;
+      border: 1px solid #1b2e24;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .roast-quote {
+      background-color: #080d0a;
+      border-left: 3px solid #00ff88;
+      padding: 16px;
+      border-radius: 8px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #ecfdf5;
+      margin-bottom: 14px;
+    }
+
+    .roast-btn {
+      width: 100%;
+      background-color: #00ff88;
+      color: #04140c;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .roast-btn:hover {
+      background-color: #00e077;
+    }
+
+    .roast-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* 8-Row Facility Report Sheet */
+    .sheet {
+      background-color: #0d1511;
+      border: 1px solid #1b2e24;
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #1b2e24;
+      font-size: 14px;
+      gap: 12px;
+    }
+
+    .row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .fail {
+      color: #00ff88;
+      font-weight: 800;
+      font-size: 13px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header Card -->
+    <div class="header">
+      <div class="tag">Official Audit</div>
+      <h1>Mit World School</h1>
+      <p class="subtitle">Student Survival &amp; Facility Report</p>
+    </div>
+
+    <!-- Clean 3-Column Stat Grid -->
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">0</div>
+        <div class="stat-desc">Canteens &amp; Sports</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">15 / 10</div>
+        <div class="stat-desc">Overpacked Van</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">0, Lunch, 8</div>
+        <div class="stat-desc">Washroom Open Only</div>
+      </div>
+    </div>
+
+    <!-- Interactive Roast Box -->
+    <div class="roast-card">
+      <div class="roast-quote" id="roastBox">
+        "In winter, the chain gets open across the hallway — 'zip up the chain!'"
+      </div>
+      <button type="button" class="roast-btn" id="nextRoastBtn">Next Roast</button>
+    </div>
+
+    <!-- 8-Row Facility Report Card -->
+    <div class="sheet">
+      <div class="row">
+        <span>Winter Hallway Chain</span>
+        <span class="fail">OPEN ACROSS HALLWAY / &ldquo;ZIP UP THE CHAIN!&rdquo;</span>
+      </div>
+      <div class="row">
+        <span>Washrooms Open</span>
+        <span class="fail">ONLY PERIOD 0, LUNCH &amp; 8</span>
+      </div>
+      <div class="row">
+        <span>Canteen Facilities</span>
+        <span class="fail">NON-EXISTENT</span>
+      </div>
+      <div class="row">
+        <span>Classroom AC</span>
+        <span class="fail">BROKEN / FAKE</span>
+      </div>
+      <div class="row">
+        <span>Class 7 Sports Period</span>
+        <span class="fail">BANNED / ZERO</span>
+      </div>
+      <div class="row">
+        <span>Math Teacher's Spelling</span>
+        <span class="fail">F- (ILLITERATE)</span>
+      </div>
+      <div class="row">
+        <span>Teacher Mercy on 1 Missing Letter</span>
+        <span class="fail">EXECUTION</span>
+      </div>
+      <div class="row">
+        <span>Summer Van (13 Kids + Aunty + Driver)</span>
+        <span class="fail">15 IN 10-SEATER OVEN</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Custom roasts specifically about Mit World School
+    const roasts = [
+      "In winter, the chain gets open across the hallway — 'zip up the chain!'",
+      "In winter at Mit World School, the second your sweater chain gets even slightly open across the hallway, teachers scream 'ZIP UP THE CHAIN!' like it's a national emergency.",
+      "At Mit World School, the principal only unlocks the washrooms during Period 0, Lunch, and Period 8—you literally have to schedule your bladder around the timetable.",
+      "Every other class gets a sports period except Class 7, because apparently Class 7 isn't allowed to touch grass.",
+      "13 kids, an aunty, and a driver—15 people crammed inside a 10-to-12-seater van in peak summer heat like a human tandoor.",
+      "The math teacher cannot spell a single word right on the board, yet other teachers act like you committed a crime if you miss one letter in a sentence.",
+      "Zero canteen so you starve at Lunch, washrooms only open in Period 0, Lunch, and Period 8, broken AC in summer, and zipper police in winter."
+    ];
+
+    let index = 0;
+    const roastBox = document.getElementById("roastBox");
+    const nextRoastBtn = document.getElementById("nextRoastBtn");
+
+    nextRoastBtn.addEventListener("click", function () {
+      index = (index + 1) % roasts.length;
+      roastBox.textContent = '"' + roasts[index] + '"';
+    });
+  </script>
+</body>
+</html>
