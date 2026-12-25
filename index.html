@@ -7,7 +7,6 @@
   <meta name="google-site-verification" content="XTLG9lxikMYpd6OU7Rgeck51SUnNTI2NEt4I1RmgEq8" />
   <title>Mit World School — Roast</title>
   <style>
-    /* Reset and dark-mode base styling with zero external dependencies */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -32,7 +31,6 @@
       gap: 16px;
     }
 
-    /* Header Card */
     .header {
       background-color: #0d1511;
       border: 1px solid #1b2e24;
@@ -66,7 +64,6 @@
       color: #86efac;
     }
 
-    /* Clean 3-Column Stats Row */
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -93,7 +90,6 @@
       margin-top: 4px;
     }
 
-    /* Interactive Roast Card */
     .roast-card {
       background-color: #0d1511;
       border: 1px solid #1b2e24;
@@ -133,7 +129,6 @@
       transform: scale(0.99);
     }
 
-    /* 8-Row Facility Report Sheet */
     .sheet {
       background-color: #0d1511;
       border: 1px solid #1b2e24;
@@ -170,7 +165,6 @@
       display: none !important;
     }
 
-    /* Clean Original Passcode Lock Screen Card */
     .lock-screen {
       width: 100%;
       max-width: 420px;
@@ -223,7 +217,6 @@
       min-height: 16px;
     }
 
-    /* Full-Viewport Matrix Chaos Overlay Add-On */
     .meltdown-overlay {
       position: fixed;
       inset: 0;
@@ -379,7 +372,6 @@
   </style>
 </head>
 <body>
-  <!-- Full-Viewport 100vw x 100vh Matrix Chaos Overlay Add-On -->
   <div class="meltdown-overlay hidden" id="meltdownOverlay">
     <canvas id="matrixCanvas"></canvas>
     <div class="meltdown-console">
@@ -404,7 +396,6 @@
     </div>
   </div>
 
-  <!-- Clean Original Passcode Lock Gate -->
   <div class="lock-screen" id="lockScreen">
     <div>
       <div class="tag">Restricted Access</div>
@@ -422,16 +413,13 @@
     <div class="lock-error" id="lockError"></div>
   </div>
 
-  <!-- Main Roast Container (Hidden until unlocked) -->
   <div class="container hidden" id="mainContainer">
-    <!-- Header Card -->
     <div class="header">
       <div class="tag">Official Audit</div>
       <h1>Mit World School</h1>
       <p class="subtitle">Student Survival &amp; Facility Report</p>
     </div>
 
-    <!-- Clean 3-Column Stat Grid -->
     <div class="stats">
       <div class="stat">
         <div class="stat-num">0</div>
@@ -447,7 +435,6 @@
       </div>
     </div>
 
-    <!-- Interactive Roast Box -->
     <div class="roast-card">
       <div class="roast-quote" id="roastBox">
         "In winter, the chain gets open across the hallway — 'zip up the chain!'"
@@ -455,7 +442,6 @@
       <button type="button" class="roast-btn" id="nextRoastBtn">Next Roast</button>
     </div>
 
-    <!-- 8-Row Facility Report Card -->
     <div class="sheet">
       <div class="row">
         <span>Winter Hallway Chain</span>
@@ -495,10 +481,8 @@
       </div>
     </div>
   </div>
-
   <script>
-    // Passcode Gate & Fullscreen Matrix Chaos Overlay Logic
-    const SECRET_CODE = "123456789987654321";
+    const SECRET_CODE = "987654321";
     const STORAGE_KEY = "mws_roast_unlocked_v1";
 
     const lockScreen = document.getElementById("lockScreen");
@@ -538,9 +522,7 @@
             docEl.webkitRequestFullscreen();
           }
         }
-      } catch (e) {
-        // Fallback smoothly if sandbox blocks browser fullscreen
-      }
+      } catch (e) {}
     }
 
     function exitBrowserFullscreen() {
@@ -552,9 +534,7 @@
             document.webkitExitFullscreen();
           }
         }
-      } catch (e) {
-        // Safely ignore if exitFullscreen is unavailable
-      }
+      } catch (e) {}
     }
 
     function resizeMatrixCanvas() {
@@ -594,7 +574,6 @@
       }, 40);
     }
 
-    // Synthesized Web Audio retro data-chirp & alarm tone
     function playTerminalChirp(freq, duration) {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -619,9 +598,7 @@
         gain.connect(alarmAudioCtx.destination);
         osc.start();
         osc.stop(alarmAudioCtx.currentTime + (duration || 0.08));
-      } catch (e) {
-        // Safely ignore if audio is restricted
-      }
+      } catch (e) {}
     }
 
     function stopAllAudio() {
@@ -715,98 +692,95 @@
         "." +
         Math.floor(Math.random() * 254 + 1);
 
-      const scriptLogs = [
-        { msg: "[WARN] UNAUTHORIZED ACCESS ATTEMPT #" + failedAttempts + " DETECTED", cls: "warn" },
-        { msg: "[TRACE] LOCKING ONTO DEVICE IP (" + fakeIp + ") & BROWSER...", cls: "" },
-        { msg: "[NET] SENDING INTRUDER TELEMETRY TO PRINCIPAL OFFICE...", cls: "dim" },
-        { msg: "[RULE] PENALTY: ZIP UP THE CHAIN + WASHROOM LOCKED", cls: "warn" },
-        { msg: "[SYS] INITIATING SELF-DESTRUCT SEQUENCE...", cls: "warn" },
-        { msg: "[FINAL] ENTER MASTER PASSCODE BELOW TO ABORT.", cls: "" }
+      terminalLogs.innerHTML = "";
+      appendTerminalLog("UNAUTHORIZED ACCESS ATTEMPT #" + failedAttempts, "warn");
+      appendTerminalLog("TRACING SOURCE IP: " + fakeIp + " ...", "dim");
+
+      const logMessages = [
+        { text: "PINGING " + fakeIp + " ... 14ms", type: "" },
+        { text: "BYPASSING LOCAL FIREWALL ... SUCCESS", type: "dim" },
+        { text: "LOCATING DEVICE: MIT WORLD SCHOOL NETWORK", type: "warn" },
+        { text: "LOCKING AUDIT TERMINAL...", type: "warn" },
+        { text: "INITIATING COUNTERMEASURES...", type: "dim" },
+        { text: "AWAITING VALID OVERRIDE PASSCODE...", type: "" }
       ];
 
+      let logIndex = 0;
       if (logInterval) clearInterval(logInterval);
-      appendTerminalLog(scriptLogs[0].msg, scriptLogs[0].cls);
-      let logIdx = 1;
-
       logInterval = setInterval(function () {
-        if (logIdx >= scriptLogs.length) {
+        if (logIndex >= logMessages.length) {
           clearInterval(logInterval);
           return;
         }
-        const entry = scriptLogs[logIdx];
-        appendTerminalLog(entry.msg, entry.cls);
-        playTerminalChirp(600 + logIdx * 60, 0.06);
-        logIdx++;
-      }, 380);
+        const entry = logMessages[logIndex++];
+        appendTerminalLog(entry.text, entry.type);
+        playTerminalChirp(entry.type === "warn" ? 320 : 680, 0.06);
+      }, 450);
     }
 
-    function revealContent() {
+    function unlockAudit() {
       stopMeltdown();
       lockScreen.classList.add("hidden");
       mainContainer.classList.remove("hidden");
+      lockError.textContent = "";
+      try {
+        sessionStorage.setItem(STORAGE_KEY, "1");
+      } catch (e) {}
     }
 
-    try {
-      if (localStorage.getItem(STORAGE_KEY) === "true") {
-        revealContent();
-      }
-    } catch (e) {}
-
-    function handleCodeSubmission(rawValue, sourceInput) {
-      const entered = rawValue.trim();
-      if (entered === SECRET_CODE) {
-        lockError.textContent = "";
-        try {
-          localStorage.setItem(STORAGE_KEY, "true");
-        } catch (e) {}
-        revealContent();
+    function checkPasscode(value) {
+      if (value.trim() === SECRET_CODE) {
+        unlockAudit();
       } else {
-        if (sourceInput) {
-          sourceInput.value = "";
-        }
-        lockError.textContent = "Wrong passcode! Fullscreen lockdown triggered.";
+        lockError.textContent = "ACCESS DENIED — INVALID CODE";
+        passcodeInput.value = "";
         triggerHackerMeltdown();
       }
     }
 
     unlockBtn.addEventListener("click", function () {
-      handleCodeSubmission(passcodeInput.value, passcodeInput);
+      checkPasscode(passcodeInput.value);
     });
 
-    passcodeInput.addEventListener("keydown", function (event) {
-      if (event.key === "Enter") {
-        handleCodeSubmission(passcodeInput.value, passcodeInput);
+    passcodeInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        checkPasscode(passcodeInput.value);
       }
     });
 
     overrideBtn.addEventListener("click", function () {
-      handleCodeSubmission(overrideInput.value, overrideInput);
+      checkPasscode(overrideInput.value);
     });
 
-    overrideInput.addEventListener("keydown", function (event) {
-      if (event.key === "Enter") {
-        handleCodeSubmission(overrideInput.value, overrideInput);
+    overrideInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        checkPasscode(overrideInput.value);
       }
     });
 
-    // Custom roasts specifically about Mit World School
+    try {
+      if (sessionStorage.getItem(STORAGE_KEY) === "1") {
+        unlockAudit();
+      }
+    } catch (e) {}
+
     const roasts = [
-      "In winter, the chain gets open across the hallway — 'zip up the chain!'",
-      "In winter at Mit World School, the second your sweater chain gets even slightly open across the hallway, teachers scream 'ZIP UP THE CHAIN!' like it's a national emergency.",
-      "At Mit World School, the principal only unlocks the washrooms during Period 0, Lunch, and Period 8—you literally have to schedule your bladder around the timetable.",
-      "Every other class gets a sports period except Class 7, because apparently Class 7 isn't allowed to touch grass.",
-      "13 kids, an aunty, and a driver—15 people crammed inside a 10-to-12-seater van in peak summer heat like a human tandoor.",
-      "The math teacher cannot spell a single word right on the board, yet other teachers act like you committed a crime if you miss one letter in a sentence.",
-      "Zero canteen so you starve at Lunch, washrooms only open in Period 0, Lunch, and Period 8, broken AC in summer, and zipper police in winter."
+      "\"In winter, the chain gets open across the hallway — 'zip up the chain!'\"",
+      "\"Washrooms are basically VIP lounges — only open Period 0, Lunch, and Period 8.\"",
+      "\"Summer van physics: 13 kids + aunty + driver = 15 people in a 10-seater oven.\"",
+      "\"Classroom AC is there purely for aesthetic wall decoration.\"",
+      "\"One missing letter in a notebook? Straight to detention. Meanwhile the math teacher is inventing new spellings.\"",
+      "\"Class 7 sports period exists only in legends and myths.\"",
+      "\"Asking where the canteen is? Sir, we don't do that here.\""
     ];
 
-    let index = 0;
+    let roastIndex = 0;
     const roastBox = document.getElementById("roastBox");
     const nextRoastBtn = document.getElementById("nextRoastBtn");
 
     nextRoastBtn.addEventListener("click", function () {
-      index = (index + 1) % roasts.length;
-      roastBox.textContent = '"' + roasts[index] + '"';
+      roastIndex = (roastIndex + 1) % roasts.length;
+      roastBox.textContent = roasts[roastIndex];
     });
   </script>
 </body>
